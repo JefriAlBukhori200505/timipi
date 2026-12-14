@@ -1,0 +1,26 @@
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;padding-bottom:120px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow);position:relative;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px)}
+.card.full{opacity:.62}
+.top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:var(--chip)}
+.pill.cat{background:var(--ink);color:#fff}
+.pill.warn{background:#fdecc0;color:#6b4b00}
+.card h3{font-size:23px;line-height:1.15;margin:0}
+.who{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font:800 15px "Bricolage Grotesque";display:grid;place-items:center;flex:none}
+.who b{color:var(--text);display:block;line-height:1.2}
+.need{border-top:1px solid var(--line);padding-top:14px}
+.need small{color:var(--mut);font-weight:600;font-size:13px}
+.need .chips{margin:8px 0 0}.need .pill{background:var(--chip)}
+.note{color:var(--mut);font-size:14.5px;margin:0;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.pips{display:flex;gap:5px}.pips .seat{width:18px;height:18px;border-width:2px;border-color:var(--wa)}.pips .seat.on{background:var(--wa);border-color:var(--wa)}
+.wa{border:0;border-radius:16px;background:var(--wa);color:#fff;padding:14px;font-weight:700;display:flex;gap:9px;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,transform .15s}
+.wa:hover{background:var(--wa2)}.wa:active{transform:scale(.98)}
+.wa[aria-disabled="true"]{background:var(--line);color:var(--mut);pointer-events:none}
+.own{display:flex;gap:8px}.own button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--text);border-radius:12px;padding:8px;font-size:13px;font-weight:600}
+.own .del{color:#c0392b}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--mut);border:2px dashed var(--line);border-radius:26px}
+.empty b{display:block;font:700 24px "Bricolage Grotesque";color:var(--text);margin-bottom:6px}

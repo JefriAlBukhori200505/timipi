@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Admin = dokumen users/{uid} dengan role "admin".
+    // Role hanya bisa diubah lewat Firebase Console, tidak bisa lewat aplikasi.
+    function isAdmin() {
+      return signedIn()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner() {
+      return signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // ---------- users/{uid} ----------
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Pengguna hanya boleh membuat profilnya sendiri, dan selalu sebagai "user".
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'createdAt'])
+        && request.resource.data.role == 'user'
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.createdAt == request.time;
+
+      // Hanya nama yang boleh diubah (role tidak bisa dinaikkan sendiri).
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1
+        && request.resource.data.name.size() <= 60;
+
+      allow delete: if false;
+    }
+
+    // ---------- teams/{teamId} ----------
+    match /teams/{teamId} {
+
+      function validNewTeam(t) {
+        return t.keys().hasOnly(['title', 'creator', 'instansi', 'category', 'slots', 'deadline',
+                                 'wa', 'prodi', 'note', 'status', 'ownerId', 'createdAt'])
+          && t.keys().hasAll(['title', 'creator', 'instansi', 'category', 'slots', 'deadline',
+                              'wa', 'prodi', 'status', 'ownerId', 'createdAt'])
+          && t.title is string && t.title.size() >= 3 && t.title.size() <= 120
+          && t.creator is string && t.creator.size() >= 1 && t.creator.size() <= 60
+          && t.instansi is string && t.instansi.size() <= 100
+          // Samakan dengan CATS di src/lib/constants.js
+          && t.category in ['Data Science', 'Hackathon/IT', 'Business Plan', 'UI/UX',
+                            'Karya Tulis', 'Debat', 'Desain', 'Lainnya']
+          && t.slots is int && t.slots >= 1 && t.slots <= 10
+          && t.deadline is string && t.deadline.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && t.wa is string && t.wa.matches('^[0-9]{9,15}$')
+          && t.prodi is list && t.prodi.size() >= 1 && t.prodi.size() <= 10
+          && (!('note' in t) || (t.note is string && t.note.size() <= 500))
+          && t.status == 'OPEN'
+          && t.ownerId == request.auth.uid
+          && t.createdAt == request.time;
+      }
+
+      // Kartu tampil untuk semua pengunjung (tanpa login).
+      allow read: if true;
+
+      allow create: if signedIn() && validNewTeam(request.resource.data);
+
+      // Pemilik atau admin hanya boleh mengubah status OPEN <-> FULL.
+      allow update: if (isOwner() || isAdmin())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['OPEN', 'FULL'];
+
+      allow delete: if isOwner() || isAdmin();
+    }
+  }
+}

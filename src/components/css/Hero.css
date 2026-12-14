@@ -1,0 +1,28 @@
+/* hero */
+.hero{background:var(--ink);color:#eaf6f0;position:relative;overflow:hidden;padding-bottom:170px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 10%,rgba(52,224,161,.22),transparent 60%),radial-gradient(40% 50% at 0% 100%,rgba(240,194,75,.12),transparent 60%)}
+.hgrid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:48px}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;margin:0 0 22px;font-weight:800}
+h1 em{font-style:normal;color:var(--mint)}
+.lead{font-size:18px;color:#a9c7bc;max-width:52ch;margin:0 0 30px}
+.stats{display:flex;gap:28px;margin-top:34px;color:#a9c7bc;font-size:14px}.stats b{display:block;font:800 30px "Bricolage Grotesque";color:#fff}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:150px;overflow:hidden;pointer-events:none}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:drift 28s linear infinite}
+.waves svg:nth-child(2){animation-duration:19s;animation-direction:reverse}
+.waves svg:nth-child(3){animation-duration:36s}
+.waves svg:nth-child(4){animation-duration:24s;animation-direction:reverse}
+.waves path{fill:rgba(255,255,255,.1);stroke:rgba(52,224,161,.55);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.waves svg:nth-child(2) path{fill:rgba(52,224,161,.14);stroke:rgba(240,194,75,.5)}
+.waves svg:nth-child(3) path{fill:rgba(255,255,255,.2);stroke:rgba(255,255,255,.35)}
+.waves svg:nth-child(4) path{fill:var(--bg);stroke:none}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* seats visual */
+.seats{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px;backdrop-filter:blur(6px)}
+.seats p{margin:0 0 16px;color:#a9c7bc;font-size:14px}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.row span{font-weight:600;font-size:14px;min-width:96px}
+.seat{width:28px;height:28px;border-radius:50%;border:2px dashed var(--mint);flex:none}
+.seat.on{background:var(--gold);border:2px solid var(--gold)}
+.seat.pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;background:var(--mint);border:2px solid var(--mint)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}

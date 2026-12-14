@@ -1,0 +1,12 @@
+/* fab + modal */
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f .w{grid-column:1/-1}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.x{background:var(--mint);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:700;border:0}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin:10px 0 0}
+.acts{display:flex;gap:10px;margin-top:14px}.acts .btn{flex:1;justify-content:center}
+.btn-ink{background:var(--ink);color:#fff}
+
+.formcard{max-width:680px;margin:40px auto 120px;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:30px;box-shadow:var(--shadow)}
+.formcard h2{font-size:32px;margin:0 0 4px}.formcard>p{margin:0 0 20px;color:var(--mut)}
